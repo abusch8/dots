@@ -9,9 +9,10 @@ return {
             ensure_installed = {
                 "bashls",
                 "clangd",
+                "lemminx",
                 "lua_ls",
                 "pyright",
-                "lemminx",
+                "ruff",
             },
         },
         lazy = false,
@@ -29,6 +30,18 @@ return {
                         Lua = {
                             diagnostics = {
                                 globals = { "vim" },
+                            },
+                        },
+                    },
+                },
+                pyright = {
+                    disableOrganizeImports = true,
+                },
+                ruff = {
+                    init_options = {
+                        settings = {
+                            lint = {
+                                extendSelect = { "COM818" },
                             },
                         },
                     },
