@@ -41,6 +41,7 @@ return {
                     init_options = {
                         settings = {
                             lint = {
+                                ignore = { "UP006", "UP007", "UP035", "UP045" },
                                 extendSelect = { "COM818" },
                             },
                         },
