@@ -35,6 +35,9 @@ return {
                     },
                 },
                 pyright = {
+                    analysis = {
+                        autoImportCompletions = true,
+                    },
                     disableOrganizeImports = true,
                 },
                 ruff = {

@@ -43,6 +43,9 @@ fi
 if command -v kubectl >/dev/null 2>&1; then
     alias k='kubectl'
 fi
+if command -v ruff >/dev/null 2>&1; then
+    alias ruff-isort="ruff check --select I --fix"
+fi
 
 function ff {
     if (( $# < 1 )); then return 1; fi

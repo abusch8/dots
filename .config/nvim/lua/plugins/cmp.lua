@@ -10,7 +10,7 @@ return {
             local cmp = require("cmp")
             local icons = require("icons")
 
-            local symbol_map =  {
+            local symbol_map = {
                 Text = icons.get("typography"),
                 Method = icons.get("package"),
                 Function = icons.get("package"),
