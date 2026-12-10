@@ -53,6 +53,9 @@ if [[ ! -f "$DIR/.env" ]]; then
     cp "$DIR/.env.example" "$DIR/.env"
 fi
 
+echo
+echo "CREATING SYMLINKS"
+echo
 symlink "$DIR/.bashrc"              "$HOME/.bashrc"
 symlink "$DIR/.bash_profile"        "$HOME/.bash_profile"
 symlink "$DIR/.vimrc"               "$HOME/.vimrc"
@@ -60,10 +63,12 @@ symlink "$DIR/.tmux.conf"           "$HOME/.tmux.conf"
 symlink "$DIR/.config/nvim"         "$HOME/.config/nvim"
 symlink "$DIR/.env"                 "$HOME/.config/nvim/.env"
 
-echo
 echo "sourcing $HOME/.bashrc"
 source $HOME/.bashrc
 
+echo
+echo "CONFIGURING GIT"
+echo
 git_config "alias.unstage"          "reset HEAD"
 git_config "alias.uncommit"         "reset HEAD^ --mixed"
 git_config "branch.sort"            "committerdate"
@@ -79,13 +84,18 @@ git_config "merge.autoStash"        "true"
 git_config "pull.rebase"            "false"
 git_config "push.autoSetupRemote"   "true"
 
+echo
+echo "INSTALLING TMUX PLUGIN MANAGER"
+echo
+
 if [[ ! -d "$TPM_INSTALL_PATH" ]]; then
-    echo
-    echo "installing tmux plugin manager to $TPM_INSTALL_PATH"
+    echo "Installing tmux plugin manager to $TPM_INSTALL_PATH"
     mkdir -p "$TPM_INSTALL_PATH"
     git clone https://github.com/tmux-plugins/tpm "$TPM_INSTALL_PATH"
 fi
 
+"$TPM_INSTALL_PATH/bin/install_plugins"
+
 echo
-echo "done"
+echo "DONE"
 
